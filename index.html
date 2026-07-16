@@ -1,0 +1,328 @@
+
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>失智症照顧者紓壓運動</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { height: 100%; font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif; background: #3d3530; overflow: hidden; }
+
+  .slide {
+    display: none;
+    width: 100%; height: 100vh;
+    padding: 6vh 7vw;
+    flex-direction: column;
+    justify-content: center;
+    background: linear-gradient(135deg, #fdf6ec 0%, #faeede 55%, #f6e3cf 100%);
+    color: #4a3f35;
+    position: relative;
+  }
+  .slide.active { display: flex; }
+
+  .slide::after {
+    content: "";
+    position: absolute; bottom: 0; left: 0; right: 0;
+    height: 10px;
+    background: linear-gradient(90deg, #e8a87c, #d88c6a, #c9756b);
+  }
+
+  .tag {
+    display: inline-block;
+    background: #e8a87c; color: #fff;
+    padding: 6px 22px; border-radius: 999px;
+    font-size: 1.15rem; letter-spacing: 2px;
+    margin-bottom: 22px; align-self: flex-start;
+  }
+  h1 { font-size: 3.6rem; line-height: 1.3; color: #a95f43; margin-bottom: 18px; }
+  h2 { font-size: 2.8rem; color: #a95f43; margin-bottom: 30px; line-height: 1.3; }
+  .subtitle { font-size: 1.7rem; color: #7a6a5b; line-height: 1.6; }
+
+  ul.big { list-style: none; font-size: 1.75rem; line-height: 1.6; }
+  ul.big li {
+    background: rgba(255,255,255,.75);
+    border-left: 8px solid #e8a87c;
+    border-radius: 14px;
+    padding: 20px 28px;
+    margin-bottom: 20px;
+    box-shadow: 0 3px 10px rgba(160,110,70,.10);
+  }
+  ul.big li b { color: #a95f43; }
+  ul.big li .note { font-size: 1.25rem; color: #8a7a6a; display: block; margin-top: 6px; }
+
+  .cards { display: flex; gap: 26px; margin-top: 8px; }
+  .card {
+    flex: 1;
+    background: rgba(255,255,255,.85);
+    border-radius: 20px;
+    padding: 30px 26px;
+    box-shadow: 0 4px 14px rgba(160,110,70,.12);
+    text-align: center;
+  }
+  .card .icon { font-size: 3.4rem; margin-bottom: 14px; }
+  .card h3 { font-size: 1.65rem; color: #a95f43; margin-bottom: 12px; }
+  .card p { font-size: 1.3rem; color: #6d5d4e; line-height: 1.55; }
+
+  .steps { counter-reset: step; list-style: none; font-size: 1.6rem; }
+  .steps li {
+    counter-increment: step;
+    background: rgba(255,255,255,.8);
+    border-radius: 14px;
+    padding: 18px 24px 18px 78px;
+    margin-bottom: 18px;
+    position: relative;
+    line-height: 1.55;
+    box-shadow: 0 3px 10px rgba(160,110,70,.10);
+  }
+  .steps li::before {
+    content: counter(step);
+    position: absolute; left: 20px; top: 50%;
+    transform: translateY(-50%);
+    width: 42px; height: 42px; line-height: 42px;
+    background: #d88c6a; color: #fff;
+    border-radius: 50%; text-align: center;
+    font-size: 1.4rem; font-weight: 700;
+  }
+  .steps li b { color: #a95f43; }
+
+  .tip {
+    margin-top: 22px;
+    background: #f9e0c7;
+    border-radius: 14px;
+    padding: 16px 24px;
+    font-size: 1.35rem;
+    color: #8a5a3a;
+    line-height: 1.55;
+  }
+  .tip::before { content: "💡 "; }
+
+  .center { text-align: center; align-items: center; }
+  .center .tag { align-self: center; }
+
+  .footer {
+    position: absolute; bottom: 26px; right: 40px;
+    font-size: 1.05rem; color: #b09a86;
+  }
+
+  .nav {
+    position: fixed; bottom: 22px; left: 50%;
+    transform: translateX(-50%);
+    display: flex; gap: 14px; z-index: 10;
+  }
+  .nav button {
+    background: rgba(169,95,67,.85); color: #fff;
+    border: none; border-radius: 999px;
+    padding: 10px 26px; font-size: 1.1rem;
+    cursor: pointer; font-family: inherit;
+  }
+  .nav button:hover { background: #8f4c33; }
+  .page { color: #fff; align-self: center; font-size: 1.05rem; background: rgba(74,63,53,.55); padding: 8px 16px; border-radius: 999px; }
+
+  .qa-list { list-style: none; font-size: 1.6rem; }
+  .qa-list li {
+    background: rgba(255,255,255,.85);
+    border-radius: 14px;
+    padding: 18px 26px;
+    margin-bottom: 18px;
+    line-height: 1.55;
+    box-shadow: 0 3px 10px rgba(160,110,70,.10);
+  }
+  .qa-list li::before { content: "💬 "; }
+</style>
+</head>
+<body>
+
+<!-- 1 封面 -->
+<section class="slide active center">
+  <span class="tag">失智症家屬紓壓課程・直播互動</span>
+  <h1>照顧別人之前，<br>先照顧好自己</h1>
+  <p class="subtitle">失智症照顧者紓壓運動<br>跟著一起做，20 分鐘放鬆身心</p>
+</section>
+
+<!-- 2 為什麼照顧者需要紓壓 -->
+<section class="slide">
+  <span class="tag">為什麼需要紓壓？</span>
+  <h2>照顧者的身體，正默默承受壓力</h2>
+  <ul class="big">
+    <li><b>長期緊繃</b>：肩頸僵硬、腰痠背痛、睡不好<span class="note">身體長時間協助移位、攙扶，肌肉一直在出力</span></li>
+    <li><b>情緒耗竭</b>：焦慮、易怒、提不起勁<span class="note">壓力荷爾蒙居高不下，影響免疫力與情緒</span></li>
+    <li><b>沒有自己的時間</b>：連休息都覺得愧疚<span class="note">每天 10～15 分鐘的紓壓運動，就是給自己的照顧</span></li>
+  </ul>
+</section>
+
+<!-- 3 今日三部曲 -->
+<section class="slide">
+  <span class="tag">今天跟著做</span>
+  <h2>紓壓三部曲</h2>
+  <div class="cards">
+    <div class="card">
+      <div class="icon">🧘</div>
+      <h3>① 伸展舒緩操</h3>
+      <p>鬆開肩頸、背部<br>坐著就能做</p>
+    </div>
+    <div class="card">
+      <div class="icon">🌬️</div>
+      <h3>② 呼吸放鬆・正念</h3>
+      <p>腹式呼吸、4-7-8 呼吸<br>安定緊繃的心</p>
+    </div>
+    <div class="card">
+      <div class="icon">🎾</div>
+      <h3>③ 自我按摩</h3>
+      <p>按摩球放鬆肌肉<br>在家隨時能用</p>
+    </div>
+  </div>
+  <div class="tip">請準備：一張穩固的椅子、一顆按摩球（網球也可以）</div>
+</section>
+
+<!-- 4 伸展 1 -->
+<section class="slide">
+  <span class="tag">第一部曲・伸展舒緩操</span>
+  <h2>肩頸伸展｜每個動作停 15 秒</h2>
+  <ol class="steps">
+    <li><b>頸部側伸展</b>：右耳靠向右肩，左手自然下垂，感覺左側頸部拉伸，換邊</li>
+    <li><b>聳肩放鬆</b>：吸氣肩膀往上聳，停 3 秒，吐氣一次放鬆落下，做 5 次</li>
+    <li><b>肩膀畫圈</b>：雙肩向後畫大圈 10 次，打開胸口</li>
+  </ol>
+  <div class="tip">動作放慢、不憋氣，有麻或刺痛就停下來</div>
+</section>
+
+<!-- 5 伸展 2 -->
+<section class="slide">
+  <span class="tag">第一部曲・伸展舒緩操</span>
+  <h2>背部與手臂伸展｜坐在椅子上做</h2>
+  <ol class="steps">
+    <li><b>雙手上舉伸懶腰</b>：十指交扣掌心向上推，身體向左、向右側彎</li>
+    <li><b>抱胸開背</b>：雙手往前伸像抱大球，低頭拱背，感覺兩側肩胛骨拉開</li>
+    <li><b>坐姿轉體</b>：坐正，右手扶左膝，身體慢慢向左轉，停 15 秒後換邊</li>
+    <li><b>靠背開胸</b>：雙手放在後腦勺，身體靠著椅背，頭頸慢慢往上看，打開胸口，停 15 秒</li>
+  </ol>
+  <div class="tip">照顧長輩移位、扶抱後，最適合做這組動作放鬆背部</div>
+</section>
+
+<!-- 6 呼吸放鬆 -->
+<section class="slide">
+  <span class="tag">第二部曲・呼吸放鬆</span>
+  <h2>腹式呼吸｜讓身體切換到放鬆模式</h2>
+  <ol class="steps">
+    <li><b>一手放胸口、一手放肚子</b>，輕輕閉上眼睛</li>
+    <li><b>鼻子吸氣 4 秒</b>：感覺肚子像氣球慢慢鼓起</li>
+    <li><b>嘴巴吐氣 6 秒</b>：肚子慢慢消下去，越慢越好</li>
+    <li>重複 5～10 次，感覺肩膀越來越鬆</li>
+  </ol>
+  <div class="tip">進階版「4-7-8 呼吸」：吸 4 秒 → 閉氣 7 秒 → 吐 8 秒，睡前做幫助入眠</div>
+</section>
+
+<!-- 6.5 4-7-8 呼吸 -->
+<section class="slide">
+  <span class="tag">第二部曲・呼吸放鬆</span>
+  <h2>進階版：4-7-8 呼吸｜睡前助眠好幫手</h2>
+  <ol class="steps">
+    <li><b>吸氣 4 秒</b>：用鼻子安靜地吸氣，肚子鼓起</li>
+    <li><b>閉氣 7 秒</b>：輕輕憋住，不用力、不緊繃</li>
+    <li><b>吐氣 8 秒</b>：嘴巴緩緩吐氣，像吹蠟燭一樣細長</li>
+    <li>以上為 1 回合，連續做 4 回合</li>
+  </ol>
+  <div class="tip">吐氣比吸氣長，能啟動副交感神經、幫助放鬆入眠。剛開始秒數做不滿沒關係，維持「吸 : 閉 : 吐 ＝ 4 : 7 : 8」的比例即可；頭暈就先暫停，恢復自然呼吸</div>
+</section>
+
+<!-- 7 正念 -->
+<section class="slide">
+  <span class="tag">第二部曲・正念練習</span>
+  <h2>一分鐘正念｜把心帶回當下</h2>
+  <ul class="big">
+    <li><b>五感著陸法</b>：說出 5 個看到的、4 個聽到的、3 個摸到的<span class="note">例如：看到窗簾、時鐘、水杯、桌子、燈光；聽到冷氣聲、鳥叫、電視聲、自己的呼吸；摸到椅子的扶手、衣服的布料、溫熱的茶杯</span><span class="note">情緒快爆炸時，先讓注意力回到身邊的環境</span></li>
+    <li><b>身體掃描</b>：從頭到腳，感受每個部位的緊或鬆<span class="note">發現緊繃的地方，吐氣時想像它慢慢鬆開</span></li>
+    <li><b>對自己說句好話</b>：「我已經做得很好了」<span class="note">照顧者也值得被溫柔對待——包括被自己</span></li>
+  </ul>
+</section>
+
+<!-- 8 按摩球 -->
+<section class="slide">
+  <span class="tag">第三部曲・自我按摩</span>
+  <h2>按摩球放鬆｜痠痛點的好幫手</h2>
+  <ol class="steps">
+    <li><b>肩頸</b>：按摩球放在肩膀與脖子交界，靠牆輕壓，慢慢滾動 30 秒</li>
+    <li><b>上背</b>：球放在背與牆之間，膝蓋微蹲帶動上下滾動，避開脊椎；也可以左右滾動，球移到背部兩側肌肉</li>
+    <li><b>腰部</b>：球移到腰兩側肌肉，左右各 30 秒</li>
+    <li><b>腳底</b>：坐著把球踩在腳底，前後滾動，久站後特別舒服</li>
+  </ol>
+  <div class="tip">沒有按摩球可用網球代替；力道以「痠但舒服」為準，不要壓到瘀青</div>
+</section>
+
+<!-- 8.5 手指關節按摩 -->
+<section class="slide">
+  <span class="tag">第三部曲・自我按摩</span>
+  <h2>手指關節按摩｜頭臉部放鬆</h2>
+  <ol class="steps">
+    <li><b>耳朵後緣</b>：用指關節沿耳後輕輕畫圈，由上往下滑到耳垂後方</li>
+    <li><b>後腦與頸部交接處</b>：頭蓋骨後側下緣（風池穴一帶），指關節輕壓畫圈，緩解頭脹、頸部緊繃</li>
+    <li><b>眼窩內側與眼角</b>：閉上眼睛，指關節輕點內側眼窩（攢竹穴）與眼角外側，舒緩用眼疲勞</li>
+    <li><b>太陽穴</b>：指關節輕貼太陽穴，緩慢畫圈 10 次，放鬆緊張性頭痛</li>
+    <li><b>下顎咬肌</b>：咬緊牙時鼓起的位置，指關節畫圈放鬆，適合常不自覺咬緊牙關的人</li>
+  </ol>
+  <div class="tip">力道輕柔、每處約 30 秒；眼周皮膚較薄要更輕。加碼：用指腹像洗頭一樣按摩整個頭皮，也很紓壓</div>
+</section>
+
+<!-- 9 融入生活 -->
+<section class="slide">
+  <span class="tag">帶回家的功課</span>
+  <h2>把紓壓變成每天的小習慣</h2>
+  <div class="cards">
+    <div class="card">
+      <div class="icon">🌅</div>
+      <h3>早上</h3>
+      <p>起床後<br>肩頸伸展 3 分鐘</p>
+    </div>
+    <div class="card">
+      <div class="icon">☀️</div>
+      <h3>照顧空檔</h3>
+      <p>腹式呼吸 5 次<br>五感著陸一分鐘</p>
+    </div>
+    <div class="card">
+      <div class="icon">🌙</div>
+      <h3>睡前</h3>
+      <p>按摩球放鬆<br>＋ 4-7-8 呼吸助眠</p>
+    </div>
+  </div>
+  <div class="tip">記住：您把自己照顧好，才有力氣長久陪伴家人。撐不住時，善用喘息服務（長照專線 1966）</div>
+</section>
+
+<!-- 10 QA -->
+<section class="slide center">
+  <span class="tag">QA 互動時間</span>
+  <h1>換您說說看 💬</h1>
+  <ul class="qa-list" style="text-align:left; max-width: 900px;">
+    <li>您平常最痠痛、最緊繃的部位是哪裡？</li>
+    <li>剛剛哪一個動作做完最有感覺？</li>
+    <li>照顧壓力大的時候，您都怎麼放鬆？</li>
+  </ul>
+  <p class="subtitle">歡迎在留言區提問，我們一起討論！</p>
+</section>
+
+<div class="nav">
+  <button onclick="move(-1)">◀ 上一頁</button>
+  <span class="page" id="page">1 / 10</span>
+  <button onclick="move(1)">下一頁 ▶</button>
+</div>
+
+<script>
+  const slides = document.querySelectorAll('.slide');
+  let idx = 0;
+  function show(i) {
+    slides[idx].classList.remove('active');
+    idx = (i + slides.length) % slides.length;
+    slides[idx].classList.add('active');
+    document.getElementById('page').textContent = (idx + 1) + ' / ' + slides.length;
+  }
+  function move(d) { show(idx + d); }
+  document.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') move(1);
+    if (e.key === 'ArrowLeft' || e.key === 'PageUp') move(-1);
+  });
+  document.body.addEventListener('click', e => {
+    if (e.target.tagName !== 'BUTTON') return;
+  });
+</script>
+</body>
+</html>
